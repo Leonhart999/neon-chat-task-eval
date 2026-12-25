@@ -1,6 +1,6 @@
 # web端neon chat high/neon task测评
 
-> **[在线交互式评测报告 & 实机 Demo 对比](https://leonhart999.github.io/web-neon-chat-high-vs-neon-task-eval/)** · 可直接在浏览器运行 T5 物理引擎与查看 T6 矢量插画对比。
+> **[在线交互式评测报告 & 实机 Demo 对比](https://leonhart999.github.io/neon-chat-task-eval/)** · 可直接在浏览器运行 T5 物理引擎与查看 T6 矢量插画对比。
 
 这是一组面向 **`gemini-neon` (high effort)** 与 **`gemini-neon-task`** 的双盲端到端评测实验。题目参考了 LiveBench 2.0、LMArena、Artificial Analysis、SWE-bench / LiveCodeBench、Vals Index 以及 Matthew Berman / AI Explained (SimpleBench) / Simon Willison 等评测维度，覆盖 10 个独立任务。
 
@@ -25,7 +25,7 @@
 | **T2** | 竞赛组合数学与概率 (AIME / LiveBench) | **10** (9.50) | 0 (9.00) | 0 | **neon high** | [high](outputs/neon-high/T2.md) / [task](outputs/neon-task/T2.md) |
 | **T3** | 在线滑动窗口加权中位数 (LiveCodeBench) | **10** (9.50) | 0 (8.50) | 0 | **neon high** | [high](outputs/neon-high/T3.md) / [task](outputs/neon-task/T3.md) |
 | **T4** | 异步限流缓存代理审计与重构 (SWE-bench / 安全) | **10** (9.45) | 0 (7.70) | 0 | **neon high** | [high](outputs/neon-high/T4.md) / [task](outputs/neon-task/T4.md) |
-| **T5** | 旋转正六边形内多球物理引擎 HTML (Matthew Berman) | **10** (9.35) | 0 (8.40) | 0 | **neon high** | [Demo A](https://leonhart999.github.io/web-neon-chat-high-vs-neon-task-eval/demos/t5-neon-high.html) / [Demo B](https://leonhart999.github.io/web-neon-chat-high-vs-neon-task-eval/demos/t5-neon-task.html) |
+| **T5** | 旋转正六边形内多球物理引擎 HTML (Matthew Berman) | **10** (9.35) | 0 (8.40) | 0 | **neon high** | [Demo A](https://leonhart999.github.io/neon-chat-task-eval/demos/t5-neon-high.html) / [Demo B](https://leonhart999.github.io/neon-chat-task-eval/demos/t5-neon-task.html) |
 | **T6** | 手写矢量插画 SVG (Simon Willison) | **10** (9.25) | 0 (8.10) | 0 | **neon high** | [SVG high](demos/t6-neon-high.svg) / [SVG task](demos/t6-neon-task.svg) |
 | **T7** | 八重硬约束写作 + JSON 校验 (IFEval) | **7** (9.40) | 0 (9.05) | 3 | **neon high** | [high](outputs/neon-high/T7.md) / [task](outputs/neon-task/T7.md) |
 | **T8** | SaaS 季度转化率悖论与异常诊断 (Vals / Data) | **10** (9.50) | 0 (8.75) | 0 | **neon high** | [high](outputs/neon-high/T8.md) / [task](outputs/neon-task/T8.md) |
@@ -47,8 +47,8 @@
 
 ### T5：单文件旋转正六边形物理引擎
 
-- 在线试玩 `neon high` 版本：[demos/t5-neon-high.html](https://leonhart999.github.io/web-neon-chat-high-vs-neon-task-eval/demos/t5-neon-high.html)
-- 在线试玩 `neon-task` 版本：[demos/t5-neon-task.html](https://leonhart999.github.io/web-neon-chat-high-vs-neon-task-eval/demos/t5-neon-task.html)
+- 在线试玩 `neon high` 版本：[demos/t5-neon-high.html](https://leonhart999.github.io/neon-chat-task-eval/demos/t5-neon-high.html)
+- 在线试玩 `neon-task` 版本：[demos/t5-neon-task.html](https://leonhart999.github.io/neon-chat-task-eval/demos/t5-neon-task.html)
 
 ---
 
