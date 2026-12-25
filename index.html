@@ -151,6 +151,20 @@
     }
     .judge-reason { color: var(--muted); margin: 0; }
     .links-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; font-size: 13px; }
+
+    /* Analysis section */
+    .analysis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .analysis-card h3 { margin: 0 0 10px; font-size: 16px; color: var(--text); }
+    .analysis-card p, .analysis-card li { font-size: 13.5px; color: var(--muted); }
+    .analysis-card p { margin: 0 0 10px; }
+    .analysis-card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .analysis-card strong { color: var(--text); }
+    .role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; }
+    .role-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px; font-size: 13.5px; color: var(--muted);
+    }
+    .role-box strong { color: var(--text); }
   </style>
 </head>
 <body>
@@ -190,6 +204,36 @@
         </thead>
         <tbody id="judge-groups"></tbody>
       </table>
+    </div>
+
+    <h2>深度分析：为什么 neon high 耗时更长，却在盲审中 91:6 胜出？</h2>
+    <p class="section-note">结合耗时分布、均分差距与 10 题评委评语，拆解票数悬殊背后的真实机制与日常分工建议。</p>
+    <div class="analysis-grid">
+      <div class="card analysis-card">
+        <h3>1. 均分只差 0.79，票数为何拉开到 91 : 6？</h3>
+        <ul>
+          <li><strong>成对盲审的放大效应</strong>：两组总均分是 9.33 vs. 8.54，<code>neon-task</code> 在 T1/T2/T7/T8 核心结论全对、底子很稳；但在二选一投票下，只要一方稳定高出 0.5–1.0 分，10 位评委就会高度一致地投票给更高分一方。</li>
+          <li><strong>单轮闭卷赛制利好慢思考</strong>：本轮均为 One-shot 闭卷交卷（无工具执行与报错迭代）。<code>neon-task</code> 强在配合工具快速闭环，只比单次交卷时，投入更多测试时计算的 <code>neon high</code> 天然占优。</li>
+        </ul>
+      </div>
+      <div class="card analysis-card">
+        <h3>2. 多花的时间转化成了什么优势？</h3>
+        <ul>
+          <li><strong>输出前自我审计（T4 +1.75 / T9 +0.75）</strong>：<code>neon high</code> 相当于在交卷前先做了一轮对抗式 Code Review，提前抹平了 <code>neon-task</code> 偶发的次级缺陷（如 O(N) 拷贝、孤立代理字符异常、局部口径不一致）。</li>
+          <li><strong>从“可用”推到“最优”（T3/T5/T6）</strong>：T3 用 2<sup>1074</sup> 定点整数消掉 <code>Fraction</code> 的 <code>gcd</code> 开销；T6 按画家算法拆分前后层并精确闭合链条圆弧；T1/T2/T8 额外补齐多视角验算与深层拆解。</li>
+          <li><strong>长思考红利的边界（T10 逆转 6:4）</strong>：开放专栏写作中，<code>neon-task</code> 行文更松弛自然、工程细节更写实，跨家族 4 位 helium 评委全票投给它；深度推理红利集中在强逻辑、强约束、低容错任务。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="role-grid">
+      <div class="role-box" style="border-left: 3px solid var(--high);">
+        <span class="model-tag tag-high" style="margin-bottom:6px">neon high · 架构师 / 审稿人</span><br/>
+        适合复杂系统架构、高危代码审计、高难度算法与数学推导，以及需要一次性高完成度的精密生成任务。
+      </div>
+      <div class="role-box" style="border-left: 3px solid var(--task);">
+        <span class="model-tag tag-task" style="margin-bottom:6px">neon-task · 主力执行工程师</span><br/>
+        并行跑完 10 题仅约 2–4 分钟，耗时低一个数量级；适合日常高频编码（配合单测/编译闭环）、多子代理并行批量任务，以及技术文章与文档写作。
+      </div>
     </div>
 
     <h2>T6 手写矢量插画 SVG 并排对比</h2>
