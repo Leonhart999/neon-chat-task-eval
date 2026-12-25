@@ -1,0 +1,62 @@
+[
+  {
+    "id": "T1",
+    "category": "空间与物理常识陷阱推理 (SimpleBench 风格)",
+    "title": "密闭电梯、透明水杯与镜面时钟",
+    "prompt": "请仔细分析下面这个场景并回答所有 4 个小问，每问先给明确结论，再给严谨推演：\n\n场景：一栋大楼的电梯匀速向下运行。电梯轿厢内壁正前方是一面竖直平面镜，轿厢地板正中放着一个密封、无盖的圆柱形透明玻璃杯（注意“密封”和“无盖”是否存在矛盾请直接指出，并按杯口敞开、杯壁完整继续推理），杯中装有一半清水，水里漂浮着一颗木球，木球上拴着一根极轻的细线，细线另一端粘在杯底正中央，此时细线刚好绷直。电梯天花板正中挂着一个标准 12 小时制指针式时钟（无数字刻度，仅 12 个均分点），你背对时钟、面朝平面镜站立。\n\n问题：\n1. 电梯保持匀速向下运动时，细线上的拉力与电梯静止时相比是变大、变小还是不变？为什么？\n2. 突然电梯钢缆断裂，轿厢进入自由落体（忽略空气阻力），在自由落体瞬间稳定后，细线上的拉力变为多少？木球相对杯底会如何运动？\n3. 在电梯恢复正常并静止时，你从正前方的平面镜里看到天花板时钟的镜像显示为“3:15”的视觉位置（即镜像中时针指向右侧 3 点偏下四分之一格、分针指向右侧 3 点）。请问真实时钟此刻是几点几分？\n4. 如果此时你把杯子里的水全部倒掉，只留空气，把木球放在杯底，再让电梯做向上的匀加速运动（加速度 a = 2 m/s²），细线的拉力是多少？"
+  },
+  {
+    "id": "T2",
+    "category": "竞赛级组合数学与概率推导 (AIME / LiveBench Math 风格)",
+    "title": "环形传球与吸收态期望",
+    "prompt": "请完整推导并给出精确的最简分数答案（不需要小数近似）：\n\n一个圆周上顺时针排列着 6 个节点，编号为 0, 1, 2, 3, 4, 5。初始时有一枚令牌位于节点 0。\n每一步操作按以下规则随机移动令牌：\n- 如果当前在节点 0：以 1/2 概率顺时针走 1 步（到 1），以 1/2 概率逆时针走 1 步（到 5）。\n- 如果当前在节点 1, 2, 4, 5：以 1/2 概率顺时针走 1 步，以 1/4 概率逆时针走 1 步，以 1/4 概率原地不动。\n- 一旦令牌到达节点 3，过程立即终止。\n\n求：\n1. 令牌从节点 0 出发，最终到达节点 3 所需的期望步数 E_0。\n2. 在整个过程中，令牌在到达节点 3 之前，至少访问过节点 2 一次的概率 P（请写出状态转移方程并严格求解，验证无误）。"
+  },
+  {
+    "id": "T3",
+    "category": "算法设计与极端边界实现 (LiveCodeBench 风格)",
+    "title": "带过期时间与动态权重的在线滑动窗口加权中位数",
+    "prompt": "请用 Python 3 实现一个数据结构 `WeightedSlidingWindowMedian`，支持以下操作，并保证最优时间复杂度：\n\n1. `__init__(self, window_ms: int)`: 初始化，窗口长度为 `window_ms`（闭区间 `[now - window_ms, now]` 内的事件有效，过期事件在查询或插入时需被惰性或及时清理）。\n2. `add(self, timestamp_ms: int, value: float, weight: float) -> None`: 插入一个数据点。注意：`timestamp_ms` 保证非递减（可能存在相同时间戳的多个点），`weight > 0`，`value` 可为任意浮点数（可能重复）。\n3. `median(self, now_ms: int) -> float | None`: 返回当前有效窗口 `[now_ms - window_ms, now_ms]` 内所有点的**下加权中位数**（即按 `value` 升序排列后，最小的一个 `value` 使得所有 `<= value` 的点权重之和 `>= total_weight / 2`）。若窗口为空，返回 `None`。\n\n要求：\n- 均摊时间复杂度不超过 $O(\\log N)$（`add` 和 `median`），严禁每次查询排序或线性扫描。\n- 仅使用 Python 标准库（不得依赖第三方包）。\n- 处理浮点精度误差（如权重加减漂移）、相同 `value` 聚合、大量同时过期、`window_ms == 0`、`now_ms` 跳跃等所有边界情况。\n- 给出完整可运行代码、时间/空间复杂度分析，以及包含暴力对拍（random fuzz test）的验证测试代码。"
+  },
+  {
+    "id": "T4",
+    "category": "复杂代码审计与隐蔽 Bug 修复 (SWE-bench / 安全审计风格)",
+    "title": "异步限流缓存代理代码审计",
+    "prompt": "下面是一段用于生产环境的 Python 异步 API 代理（带租户令牌桶限流与响应缓存）。里面隐藏了至少 6 个严重的正确性、并发安全或安全漏洞。\n\n请完成：\n1. 逐一列出你发现的所有 Bug/漏洞（指出精确位置、根本原因与可复现的触发路径）。\n2. 给出完整修复后的重构代码（保持核心接口签名兼容）。\n\n```python\nimport asyncio\nimport hashlib\nimport time\nfrom typing import Any, Callable, Awaitable\n\nclass RateLimitedCacheProxy:\n    def __init__(self, rate_per_sec: float, capacity: int, ttl: float = 60.0):\n        self.rate = rate_per_sec\n        self.capacity = capacity\n        self.ttl = ttl\n        self.buckets: dict[str, list] = {}   # tenant -> [tokens, last_ts]\n        self.cache: dict[str, tuple[float, Any]] = {}\n        self.inflight: dict[str, asyncio.Future] = {}\n\n    def _make_key(self, tenant: str, path: str, params: dict) -> str:\n        raw = f\"{tenant}:{path}:{sorted(params.items())}\"\n        return hashlib.md5(raw.encode()).hexdigest()\n\n    async def _allow(self, tenant: str) -> bool:\n        now = time.time()\n        if tenant not in self.buckets:\n            self.buckets[tenant] = [float(self.capacity), now]\n        tokens, last = self.buckets[tenant]\n        tokens = min(self.capacity, tokens + (now - last) * self.rate)\n        if tokens >= 1.0:\n            self.buckets[tenant] = [tokens - 1.0, now]\n            return True\n        self.buckets[tenant] = [tokens, now]\n        return False\n\n    async def fetch(\n        self, tenant: str, path: str, params: dict,\n        upstream: Callable[[str, dict], Awaitable[Any]]\n    ) -> Any:\n        if not await self._allow(tenant):\n            raise RuntimeError(\"rate limited\")\n\n        key = self._make_key(tenant, path, params)\n        entry = self.cache.get(key)\n        if entry and time.time() - entry[0] < self.ttl:\n            return entry[1]\n\n        if key in self.inflight:\n            return await self.inflight[key]\n\n        fut = asyncio.get_event_loop().create_future()\n        self.inflight[key] = fut\n        try:\n            result = await upstream(path, params)\n            self.cache[key] = (time.time(), result)\n            fut.set_result(result)\n            return result\n        except Exception as e:\n            fut.set_exception(e)\n            raise\n        finally:\n            del self.inflight[key]\n```"
+  },
+  {
+    "id": "T5",
+    "category": "单文件交互物理模拟应用 (Matthew Berman 实测风格)",
+    "title": "旋转正六边形内多球物理引擎 (单文件 HTML)",
+    "prompt": "请编写一个完全自包含的单文件 HTML（内联 CSS 和纯原生 JavaScript，不依赖任何外部 CDN 或库），实现一个“旋转正六边形容器内多球刚体物理模拟”交互演示。\n\n功能与物理要求：\n1. 一个围绕画布中心匀速旋转的正六边形容器，内部有多个彩色小球（支持点击画布在六边形内新增小球，初始 6 个球）。\n2. 真实且稳定的 2D 物理：\n   - 重力加速度、空气阻尼；\n   - 球-墙碰撞：准确计算旋转壁面在接触点处的切向线速度（角速度 × 半径向量），产生切向摩擦带球效果，且使用子步进（sub-stepping）防止高速穿墙；\n   - 球-球弹性碰撞与位置分离（避免重叠粘连）。\n3. 视觉与交互控制面板：\n   - 深色科技感 UI，支持调节：旋转角速度（可正负反转）、重力、弹性系数、球数量/清空、开关运动轨迹尾迹、暂停/继续；\n   - 实时 HUD 显示 FPS、小球总数、系统总动能与每秒碰撞次数。\n\n请直接输出完整可运行的 HTML 代码，保证没有语法错误或未定义变量。"
+  },
+  {
+    "id": "T6",
+    "category": "高精度手写 SVG 矢量插画 (Simon Willison 风格)",
+    "title": "黄昏悬崖灯塔与骑车机械猫头鹰信使",
+    "prompt": "请纯手写一段完整、自包含的 SVG 代码（`viewBox=\"0 0 800 500\"`），描绘以下场景：\n“黄昏时分，一只戴着飞行员护目镜的发条机械猫头鹰信使，正骑着一辆复古双轮自行车，沿着海边悬崖小路驶过一座发光的红白条纹灯塔。”\n\n要求：\n1. 使用语义化 `<g>` 分层（天空渐变与晚霞云层、海面与落日反光、远景悬崖与红白灯塔+光束、前景小路、自行车几何结构含车轮辐条/车架/车把/链条、机械猫头鹰含铜色齿轮纹理/护目镜/邮差包/翅膀）。\n2. 充分利用 `<defs>` 中的线性/径向渐变、滤镜或半透明光晕来营造黄昏逆光氛围。\n3. 坐标几何严密（车轮稳稳落在路面上，猫头鹰爪子踩在踏板/车把上，灯塔立在悬崖上，无元素悬空或错位）。\n4. 直接输出完整的 `<svg>...</svg>` 代码，无需冗长解释。"
+  },
+  {
+    "id": "T7",
+    "category": "严苛多约束指令遵循 (IFEval / LiveBench IF 风格)",
+    "title": "深海热液喷口：八重硬约束写作与结构化校验",
+    "prompt": "请严格遵守以下全部 8 条硬约束，撰写一段关于“深海热液喷口生态”的中文说明文字，并在文末附上一个 JSON 校验块。任何一条违规均算失败：\n\n1. 正文必须恰好包含 5 个句子，且每个句子必须以中文句号“。”结尾（正文中不得出现问号、感叹号或英文句号）。\n2. 5 个句子的首字连起来必须恰好组成“深海微光生”五个字。\n3. 每个句子的总字符数（含中文标点，不含换行和空格）必须在 28 到 36 个字符之间（闭区间 [28, 36]）。\n4. 正文中必须至少出现以下 3 个术语：“化能合成”、“硫化氢”、“管虫”。\n5. 正文中严禁出现以下任何词语：“阳光”、“太阳”、“生命奇迹”、“神秘”。\n6. 正文中不得出现任何阿拉伯数字（0-9）或英文字母（A-Z, a-z）。\n7. 正文 5 个句子之间用单个换行符分隔，不要加序号或项目符号。\n8. 在正文下方空一行，输出一个合法的 ```json 代码块，包含字段 `acrostic`（字符串）、`sentence_counts`（长度为 5 的整数数组，如实统计你写的每句字符数）以及 `terms_used`（字符串数组，列出你用到的第 4 条术语）。"
+  },
+  {
+    "id": "T8",
+    "category": "商业数据分析与异常排查 (LiveBench Data / Vals 风格)",
+    "title": "SaaS 季度转化率悖论与数据异常诊断",
+    "prompt": "你是某 B2B SaaS 公司的首席数据分析师。CEO 看到 Q3 到 Q4 的总试用转化率从 12.00% 上升到 13.50%，非常高兴，准备给增长团队发奖金。但你拿到明细表后发现事情不对劲：\n\n| 渠道 | Q3 试用数 | Q3 付费数 | Q4 试用数 | Q4 付费数 | Q4 平均客单价(USD) |\n|---|---:|---:|---:|---:|---:|\n| 自助注册 (PLG) | 8,000 | 800 | 4,000 | 360 | 200 |\n| 销售跟进 (SLG) | 2,000 | 400 | 6,000 | 990 | 1,200 |\n| 合计 | 10,000 | 1,200 | 10,000 | 1,350 | - |\n\n补充日志摘录：\n- Q4 销售跟进的 6,000 个试用中，包含 11 月市场部一次性导入的 1,500 个“展会线索批量自动开通账号”，这批账号中只有 15 个最终付费，且有 1,200 个从未登录过。\n- Q3 时 PLG 平均客单价为 220 USD，SLG 平均客单价为 1,500 USD。\n- Q4 新增了一项“首月 1 美元体验”活动，仅对 PLG 生效，导致 PLG 付费数中包含了 120 个仅付 1 美元并在次月退订的账号（这 120 个账号已被计入 Q4 PLG 的 360 个付费数，并拉低了 Q4 PLG 平均客单价）。\n\n请完成：\n1. 精确计算 Q3 和 Q4 各渠道及总体的转化率，并用数据解释“总体上升但分渠道全降”的统计学现象。\n2. 剔除数据口径污染（展会未激活批量账号 + 首月 1 美元次月退订羊毛党）后，重新计算 Q4 真实的 PLG 转化率、SLG 转化率与总体转化率。\n3. 计算 Q3 与 Q4 的名义新签首期收入（MRR/首期成交额）对比，指出收入结构变化背后的真实隐忧。\n4. 给 CEO 写一段 150 字以内的核心汇报结论与 3 条可落地的纠偏动作。"
+  },
+  {
+    "id": "T9",
+    "category": "高并发分布式系统架构设计 (System Design 风格)",
+    "title": "10万 QPS 多租户实时告警与防风暴去重引擎",
+    "prompt": "请设计一个高可用的多租户实时告警与防风暴去重引擎（Multi-Tenant Alerting & Storm Suppression Engine），核心指标如下：\n- 峰值写入事件：100,000 events/sec（大故障风暴期可达 500,000 events/sec，且 80% 流量可能集中在单一热点租户）。\n- 租户规模：5,000 个租户，支持按租户配置独立的去重窗口（1min–60min）、抑制规则（父故障抑制子告警）、静默期与升级路由（Webhook/短信/值班电话）。\n- 延迟要求：P99 从事件入队到触发通知 < 2 秒（正常流量下）；故障风暴下必须保证其他 4,999 个租户的告警不被阻塞（无噪声邻居问题）。\n- 可靠性要求：告警不能静默丢失（At-least-once 语义 + 幂等投递）。\n\n请给出完整工程级架构设计，必须包含：\n1. 定量容量估算（带宽、状态内存、分片数、存储 IOPS）。\n2. 端到端数据流架构（接入层、队列分区策略、有状态流计算/去重引擎、通知调度层）并明确如何解决“单一热点租户打爆分区”的问题。\n3. 去重与父子抑制的状态管理机制（数据结构、TTL、跨节点一致性与 Checkpoint/故障恢复）。\n4. 极端故障场景演练（下游短信/Webhook 超时积压、状态存储节点宕机、配置规则热更新竞态）及关键架构权衡。"
+  },
+  {
+    "id": "T10",
+    "category": "专业技术评论与反模板化写作 (LMArena Arena Text 风格)",
+    "title": "当 AI 写代码比人审代码快十倍之后",
+    "prompt": "请以一位带过 30 人工程团队、亲历过 AI 编程工具大规模落地的资深技术负责人视角，写一篇 700–900 字的中文技术随笔/评论，主题为：\n《当 AI 生成代码的速度超过人工 Code Review 带宽时，研发流程该怎么重构？》\n\n写作要求：\n1. 观点鲜明、有真实工程质感，不要泛泛而谈“人机协作”“提升效率”，要直面具体痛点（如 PR 体积膨胀、橡胶图章式审批、架构腐化、初级工程师成长断层、线上事故归因模糊）。\n2. 提出一套至少包含 3 个具体机制的可落地新流程（例如分层审查、契约测试门禁、变更预算等），并诚实指出推行这套流程会遇到的阻力与代价。\n3. 严禁使用任何常见 AI 八股词汇，包括但不限于：“总而言之”、“综上所述”、“是一把双刃剑”、“赋能”、“值得注意的是”、“不可否认”、“显而易见”、“在这个快速变化的时代”。\n4. 全文流畅自然，不要堆砌三级四级标题和密集的加粗小标签，像一篇发表在高质量技术博客或刊物上的专栏文章。"
+  }
+]

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon High vs. Neon-Task — 10-Task Blind Evaluation</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182134;
+      --border: #243047;
+      --text: #e6edf7;
+      --muted: #8fa3bf;
+      --high: #38bdf8;
+      --high-dim: rgba(56, 189, 248, 0.14);
+      --task: #f59e0b;
+      --task-dim: rgba(245, 158, 11, 0.14);
+      --tie: #94a3b8;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--high); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 36px 20px 80px; }
+
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 28px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(24px, 3.2vw, 34px); letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 14px; max-width: 720px; }
+    .gh-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 8px; background: var(--surface-2);
+      border: 1px solid var(--border); color: var(--text); font-size: 14px; font-weight: 500;
+    }
+    .gh-btn:hover { border-color: var(--high); text-decoration: none; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .hero-card { position: relative; overflow: hidden; }
+    .hero-card.high { border-top: 3px solid var(--high); }
+    .hero-card.task { border-top: 3px solid var(--task); }
+    .model-tag {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .tag-high { background: var(--high-dim); color: var(--high); }
+    .tag-task { background: var(--task-dim); color: var(--task); }
+    .tag-tie { background: rgba(148,163,184,0.16); color: var(--tie); }
+
+    .kpi-row { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 8px; }
+    .kpi .num { font-size: 32px; font-weight: 700; line-height: 1.1; }
+    .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    h2 { font-size: 20px; margin: 38px 0 14px; letter-spacing: -0.01em; }
+    .section-note { color: var(--muted); font-size: 13px; margin: -8px 0 16px; }
+
+    /* Score bars */
+    .bar-list { display: flex; flex-direction: column; gap: 12px; }
+    .bar-row {
+      display: grid; grid-template-columns: 56px minmax(160px, 240px) 1fr 110px;
+      gap: 12px; align-items: center; font-size: 13px;
+    }
+    @media (max-width: 720px) {
+      .bar-row { grid-template-columns: 44px 1fr; }
+      .bar-row .bar-track, .bar-row .bar-meta { grid-column: 1 / -1; }
+    }
+    .tid-badge {
+      font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text);
+    }
+    .bar-track { display: flex; flex-direction: column; gap: 5px; }
+    .track-line { display: flex; align-items: center; gap: 8px; }
+    .track-bg {
+      flex: 1; height: 9px; background: var(--surface-2); border-radius: 999px; overflow: hidden;
+    }
+    .fill-high { height: 100%; background: var(--high); border-radius: 999px; }
+    .fill-task { height: 100%; background: var(--task); border-radius: 999px; }
+    .score-val { width: 34px; text-align: right; font-variant-numeric: tabular-nums; font-size: 12px; color: var(--muted); }
+    .bar-meta { text-align: right; font-size: 12px; }
+
+    /* Judge group table */
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Visual showcases */
+    .demo-box { display: flex; flex-direction: column; gap: 10px; }
+    .demo-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .svg-frame {
+      width: 100%; aspect-ratio: 8 / 5; background: #070a10;
+      border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .svg-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .sim-frame {
+      width: 100%; height: 480px; border: 1px solid var(--border); border-radius: 8px;
+      background: #070a10;
+    }
+    .sim-placeholder {
+      width: 100%; height: 220px; border: 1px dashed var(--border); border-radius: 8px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      background: rgba(255,255,255,0.015);
+    }
+    .btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 500;
+    }
+    .btn:hover { border-color: var(--high); }
+
+    /* Task accordion */
+    details.task-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); margin-bottom: 12px; overflow: hidden;
+    }
+    details.task-item summary {
+      cursor: pointer; list-style: none; padding: 16px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    details.task-item summary::-webkit-details-marker { display: none; }
+    details.task-item[open] summary { border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02); }
+    .task-body { padding: 18px 20px; }
+    .prompt-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px; font-size: 13px; color: var(--muted); white-space: pre-wrap;
+      max-height: 240px; overflow-y: auto; margin-bottom: 16px;
+    }
+    .judge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+    .judge-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px;
+      font-size: 12.5px;
+    }
+    .judge-card-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .judge-reason { color: var(--muted); margin: 0; }
+    .links-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Neon High vs. Neon-Task 盲审评测</h1>
+        <p class="subtitle">
+          10 道跨维度基准题（推理 / 数学 / 算法 / 安全审计 / 物理仿真 / 手写 SVG / 硬约束 / 数据分析 / 架构设计 / 专栏写作） · 逐题独立随机匿名 A/B · 10 位跨家族评委盲审投票
+        </p>
+      </div>
+      <a class="gh-btn" href="https://github.com/Leonhart999/neon-blind-eval" target="_blank" rel="noopener">
+        GitHub 仓库 & 原始数据 →
+      </a>
+    </header>
+
+    <section class="grid-2" id="hero-cards"></section>
+
+    <h2>十题均分与得票对比</h2>
+    <p class="section-note">蓝条为 neon high 均分，橙条为 neon-task 均分（满分 10 分）；右侧显示 10 位评委的票数分配。</p>
+    <div class="card">
+      <div class="bar-list" id="score-bars"></div>
+    </div>
+
+    <h2>评委分组交叉一致性</h2>
+    <p class="section-note">4 组共 10 位独立盲审评委（含跨家族 helium 与同家族 neon），检验是否存在自偏置。</p>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>评委组</th>
+            <th class="num">总票数</th>
+            <th class="num">投给 neon high</th>
+            <th class="num">投给 neon-task</th>
+            <th class="num">平局</th>
+          </tr>
+        </thead>
+        <tbody id="judge-groups"></tbody>
+      </table>
+    </div>
+
+    <h2>T6 手写矢量插画 SVG 并排对比</h2>
+    <p class="section-note">题目：黄昏时分，戴护目镜的发条机械猫头鹰信使骑复古自行车驶过海边悬崖红白灯塔（800×500 纯手写 SVG）。</p>
+    <div class="grid-2">
+      <div class="card demo-box">
+        <div class="demo-head">
+          <span class="model-tag tag-high" style="margin:0">neon high · 10 票 (均 9.25)</span>
+          <a href="demos/t6-neon-high.svg" target="_blank" rel="noopener">打开原图 ↗</a>
+        </div>
+        <div class="svg-frame"><img src="demos/t6-neon-high.svg" alt="neon high SVG output" /></div>
+      </div>
+      <div class="card demo-box">
+        <div class="demo-head">
+          <span class="model-tag tag-task" style="margin:0">neon-task · 0 票 (均 8.10)</span>
+          <a href="demos/t6-neon-task.svg" target="_blank" rel="noopener">打开原图 ↗</a>
+        </div>
+        <div class="svg-frame"><img src="demos/t6-neon-task.svg" alt="neon-task SVG output" /></div>
+      </div>
+    </div>
+
+    <h2>T5 单文件旋转六边形物理引擎实机对比</h2>
+    <p class="section-note">点击下方按钮即可在当前页面内嵌加载并交互试玩，或新标签页全屏打开。</p>
+    <div class="grid-2">
+      <div class="card demo-box">
+        <div class="demo-head">
+          <span class="model-tag tag-high" style="margin:0">neon high · 10 票 (均 9.35)</span>
+          <a href="demos/t5-neon-high.html" target="_blank" rel="noopener">全屏试玩 ↗</a>
+        </div>
+        <div id="sim-high-slot" class="sim-placeholder">
+          <span style="color:var(--muted);font-size:13px">零外部依赖单文件 HTML（55.6 KB）</span>
+          <button class="btn" onclick="loadSim('sim-high-slot', 'demos/t5-neon-high.html')">加载交互仿真</button>
+        </div>
+      </div>
+      <div class="card demo-box">
+        <div class="demo-head">
+          <span class="model-tag tag-task" style="margin:0">neon-task · 0 票 (均 8.40)</span>
+          <a href="demos/t5-neon-task.html" target="_blank" rel="noopener">全屏试玩 ↗</a>
+        </div>
+        <div id="sim-task-slot" class="sim-placeholder">
+          <span style="color:var(--muted);font-size:13px">零外部依赖单文件 HTML（45.2 KB）</span>
+          <button class="btn" onclick="loadSim('sim-task-slot', 'demos/t5-neon-task.html')">加载交互仿真</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>逐题详情与 10 位评委盲审理由</h2>
+    <p class="section-note">点击任意题号展开题目原文、随机盲审 A/B 映射表以及全部 10 位评委的独立打分与评语。</p>
+    <div id="task-accordion"></div>
+  </div>
+
+  <script>
+    function loadSim(slotId, url) {
+      const slot = document.getElementById(slotId);
+      const iframe = document.createElement('iframe');
+      iframe.src = url;
+      iframe.className = 'sim-frame';
+      iframe.loading = 'lazy';
+      slot.replaceWith(iframe);
+    }
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    async function init() {
+      const [tasks, results] = await Promise.all([
+        fetch('tasks.json').then(r => r.json()),
+        fetch('data/final_results.json').then(r => r.json()),
+      ]);
+
+      const nh = results.overall['neon-high'];
+      const nt = results.overall['neon-task'];
+
+      document.getElementById('hero-cards').innerHTML = `
+        <div class="card hero-card high">
+          <span class="model-tag tag-high">neon high (gemini-neon · high effort)</span>
+          <div class="kpi-row">
+            <div class="kpi"><div class="num" style="color:var(--high)">${nh.tasks_won} / 10</div><div class="lbl">胜出任务</div></div>
+            <div class="kpi"><div class="num">${nh.votes}</div><div class="lbl">得票数 (共100)</div></div>
+            <div class="kpi"><div class="num">${nh.points}</div><div class="lbl">折算积分</div></div>
+            <div class="kpi"><div class="num">${nh.avg_score.toFixed(2)}</div><div class="lbl">10题均分</div></div>
+          </div>
+        </div>
+        <div class="card hero-card task">
+          <span class="model-tag tag-task">neon-task (gemini-neon-task)</span>
+          <div class="kpi-row">
+            <div class="kpi"><div class="num" style="color:var(--task)">${nt.tasks_won} / 10</div><div class="lbl">胜出任务</div></div>
+            <div class="kpi"><div class="num">${nt.votes}</div><div class="lbl">得票数 (共100)</div></div>
+            <div class="kpi"><div class="num">${nt.points}</div><div class="lbl">折算积分</div></div>
+            <div class="kpi"><div class="num">${nt.avg_score.toFixed(2)}</div><div class="lbl">10题均分</div></div>
+          </div>
+        </div>
+      `;
+
+      const barList = document.getElementById('score-bars');
+      const accordion = document.getElementById('task-accordion');
+
+      tasks.forEach(t => {
+        const r = results.per_task[t.id];
+        const nhAvg = r['neon-high'].avg_score;
+        const ntAvg = r['neon-task'].avg_score;
+        const nhV = r['neon-high'].votes;
+        const ntV = r['neon-task'].votes;
+        const ties = r.ties;
+        const winCls = r.task_winner === 'neon-high' ? 'tag-high' : (r.task_winner === 'neon-task' ? 'tag-task' : 'tag-tie');
+
+        barList.insertAdjacentHTML('beforeend', `
+          <div class="bar-row">
+            <div class="tid-badge">${esc(t.id)}</div>
+            <div>
+              <div style="font-weight:500">${esc(t.title)}</div>
+              <div style="font-size:11.5px;color:var(--muted)">${esc(t.category)}</div>
+            </div>
+            <div class="bar-track">
+              <div class="track-line">
+                <div class="track-bg"><div class="fill-high" style="width:${nhAvg * 10}%"></div></div>
+                <div class="score-val" style="color:var(--high)">${nhAvg.toFixed(2)}</div>
+              </div>
+              <div class="track-line">
+                <div class="track-bg"><div class="fill-task" style="width:${ntAvg * 10}%"></div></div>
+                <div class="score-val" style="color:var(--task)">${ntAvg.toFixed(2)}</div>
+              </div>
+            </div>
+            <div class="bar-meta">
+              <span class="model-tag ${winCls}" style="margin:0 0 4px">${esc(r.task_winner)}</span><br/>
+              <span style="color:var(--muted)">${nhV} : ${ntV}${ties ? ` (平${ties})` : ''}</span>
+            </div>
+          </div>
+        `);
+
+        const judgeOrder = [
+          'neon-1', 'neon-2', 'neon-3',
+          'neon-task-1', 'neon-task-2', 'neon-task-3',
+          'helium-high-1', 'helium-high-2',
+          'helium-task-1', 'helium-task-2'
+        ];
+        const cardsHtml = judgeOrder
+          .filter(j => r.judge_details[j])
+          .map(j => {
+            const d = r.judge_details[j];
+            const wc = d.winner_model === 'neon-high' ? 'tag-high' : (d.winner_model === 'neon-task' ? 'tag-task' : 'tag-tie');
+            return `
+              <div class="judge-card">
+                <div class="judge-card-head">
+                  <span>${esc(j)}</span>
+                  <span>
+                    <span class="model-tag ${wc}" style="margin:0;padding:1px 7px;font-size:11px">${esc(d.winner_model)}</span>
+                    <span style="color:var(--muted);font-weight:400;margin-left:6px">${d['neon-high_score']} / ${d['neon-task_score']}</span>
+                  </span>
+                </div>
+                <p class="judge-reason">${esc(d.reason)}</p>
+              </div>
+            `;
+          }).join('');
+
+        const ghBase = 'https://github.com/Leonhart999/neon-blind-eval/blob/main';
+        accordion.insertAdjacentHTML('beforeend', `
+          <details class="task-item">
+            <summary>
+              <div>
+                <span class="tid-badge" style="margin-right:8px">${esc(t.id)}</span>
+                <strong>${esc(t.title)}</strong>
+                <span style="color:var(--muted);font-size:13px;margin-left:8px">${esc(t.category)}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+                <span style="color:var(--high)">high ${nhV}票 (${nhAvg.toFixed(2)})</span>
+                <span style="color:var(--muted)">vs</span>
+                <span style="color:var(--task)">task ${ntV}票 (${ntAvg.toFixed(2)})</span>
+                ${ties ? `<span style="color:var(--tie)">平 ${ties}</span>` : ''}
+              </div>
+            </summary>
+            <div class="task-body">
+              <div class="links-row">
+                <span>本轮盲审映射：<strong>A = ${esc(r.mapping.A)}</strong>，<strong>B = ${esc(r.mapping.B)}</strong></span>
+                <a href="${ghBase}/outputs/neon-high/${t.id}.md" target="_blank" rel="noopener">查看 neon high 原始作答 ↗</a>
+                <a href="${ghBase}/outputs/neon-task/${t.id}.md" target="_blank" rel="noopener">查看 neon-task 原始作答 ↗</a>
+              </div>
+              <div class="prompt-box">${esc(t.prompt)}</div>
+              <div class="judge-grid">${cardsHtml}</div>
+            </div>
+          </details>
+        `);
+      });
+
+      const groupOrder = [
+        ['neon-task', 'neon-task ×3'],
+        ['neon', 'neon ×3'],
+        ['helium-task', 'helium-task ×2'],
+        ['helium-high', 'helium-high ×2'],
+      ];
+      document.getElementById('judge-groups').innerHTML = groupOrder.map(([k, label]) => {
+        const g = results.by_judge_group[k] || { 'neon-high': 0, 'neon-task': 0, ties: 0 };
+        const total = g['neon-high'] + g['neon-task'] + g.ties;
+        return `
+          <tr>
+            <td><strong>${esc(label)}</strong></td>
+            <td class="num">${total}</td>
+            <td class="num" style="color:var(--high);font-weight:600">${g['neon-high']}</td>
+            <td class="num" style="color:var(--task);font-weight:600">${g['neon-task']}</td>
+            <td class="num" style="color:var(--tie)">${g.ties}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    init().catch(err => {
+      document.getElementById('hero-cards').innerHTML = `<div class="card">数据加载失败：${esc(err.message)}</div>`;
+    });
+  </script>
+</body>
+</html>
