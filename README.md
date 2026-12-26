@@ -51,9 +51,9 @@
 
 ### T5：单文件旋转正六边形物理引擎
 
-- 在线试玩 `neon high` 版本：[demos/t5-neon-high.html](https://leonhart999.github.io/neon-chat-task-eval/demos/t5-neon-high.html)（55.6 KB，10 首票 · 均分 9.33）
-- 在线试玩 `Astra 6.2 ultra` 版本：[demos/t5-astra-6.2-ultra.html](https://leonhart999.github.io/neon-chat-task-eval/demos/t5-astra-6.2-ultra.html)（17.8 KB，1 首票 · 均分 8.83）
-- 在线试玩 `neon-task` 版本：[demos/t5-neon-task.html](https://leonhart999.github.io/neon-chat-task-eval/demos/t5-neon-task.html)（45.2 KB，1 首票 · 均分 8.38）
+- 在线试玩 `neon high` 版本：[demos/t5-neon-high.html](https://leonhart999.github.io/neon-chat-task-eval/demos/t5-neon-high.html)（56.6 KB，10 首票 · 均分 9.33）
+- 在线试玩 `Astra 6.2 ultra` 版本：[demos/t5-astra-6.2-ultra.html](https://leonhart999.github.io/neon-chat-task-eval/demos/t5-astra-6.2-ultra.html)（17.4 KB，1 首票 · 均分 8.83）
+- 在线试玩 `neon-task` 版本：[demos/t5-neon-task.html](https://leonhart999.github.io/neon-chat-task-eval/demos/t5-neon-task.html)（47.3 KB，1 首票 · 均分 8.38）
 
 ---
 
@@ -69,7 +69,7 @@
 | `helium-task` ×2（20 票） | **13** (9.12) | 7 (8.88) | 0 (8.45) |
 | `astra-6.2` ×2（20 票） | 1 (8.55) | **17** (9.72) | 2 (8.55) |
 
-- **跨家族高度一致**：`neon`、`neon-task`、`helium-high`、`helium-task` 四组共 10 位非同源评委呈现出极高的一致性（7:3 格局），在 **T7、T9、T10** 三题上 **10/10 全票**投给 `Astra 6.2 ultra`，在 **T1、T2、T4、T5、T6、T8** 六题上 **10/10 全票**投给 `neon high`（T3 为 9:1）。
+- **跨家族高度一致**：非 `astra-6.2` 的原 10 位评委（6 位 `neon` 家族 + 4 位跨家族 `helium`）呈现出极高的一致性（7:3 格局），在 **T7、T9、T10** 三题上 **10/10 全票**投给 `Astra 6.2 ultra`，在 **T1、T2、T4、T5、T6、T8** 六题上 **10/10 全票**投给 `neon high`（T3 为 9:1）。
 - **可量化的同源偏置**：2 位 `astra-6.2` 评委给出了 **17/20** 首票给自家模型（均分高达 9.72，比另两家高出 1.17 分），明显存在同家族风格偏置。但即便将这两位评委完全剔除，三方总榜排名（`neon high` 9.10 > `Astra 6.2 ultra` 8.64 > `neon-task` 8.30）与十题胜负归属（7 : 3 : 0）完全不受影响。
 
 ---
