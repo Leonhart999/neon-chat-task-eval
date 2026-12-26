@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>web端neon chat high/neon task测评</title>
+  <title>web端 neon chat high / neon task / Astra 6.2 ultra 测评</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -14,6 +14,8 @@
       --muted: #8fa3bf;
       --high: #38bdf8;
       --high-dim: rgba(56, 189, 248, 0.14);
+      --astra: #a78bfa;
+      --astra-dim: rgba(167, 139, 250, 0.16);
       --task: #f59e0b;
       --task-dim: rgba(245, 158, 11, 0.14);
       --tie: #94a3b8;
@@ -29,14 +31,14 @@
     }
     a { color: var(--high); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 36px 20px 80px; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 36px 20px 80px; }
 
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
-      gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 28px;
+      gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 22px;
     }
-    h1 { margin: 0 0 8px; font-size: clamp(24px, 3.2vw, 34px); letter-spacing: -0.02em; }
-    .subtitle { margin: 0; color: var(--muted); font-size: 14px; max-width: 720px; }
+    h1 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 32px); letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 14px; max-width: 760px; }
     .gh-btn {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 9px 16px; border-radius: 8px; background: var(--surface-2);
@@ -44,8 +46,27 @@
     }
     .gh-btn:hover { border-color: var(--high); text-decoration: none; }
 
+    /* Mode switcher */
+    .mode-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px;
+    }
+    .mode-tabs {
+      display: inline-flex; flex-wrap: wrap; gap: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 4px; border-radius: 10px;
+    }
+    .mode-tab {
+      cursor: pointer; border: none; background: transparent; color: var(--muted);
+      padding: 7px 14px; border-radius: 7px; font-size: 13px; font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+    .mode-tab:hover { color: var(--text); }
+    .mode-tab.active { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
+    .mode-hint { font-size: 12.5px; color: var(--muted); }
+
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
 
     .card {
       background: var(--surface); border: 1px solid var(--border);
@@ -53,31 +74,34 @@
     }
     .hero-card { position: relative; overflow: hidden; }
     .hero-card.high { border-top: 3px solid var(--high); }
+    .hero-card.astra { border-top: 3px solid var(--astra); }
     .hero-card.task { border-top: 3px solid var(--task); }
     .model-tag {
       display: inline-block; font-size: 12px; font-weight: 600;
       padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
     }
     .tag-high { background: var(--high-dim); color: var(--high); }
+    .tag-astra { background: var(--astra-dim); color: var(--astra); }
     .tag-task { background: var(--task-dim); color: var(--task); }
     .tag-tie { background: rgba(148,163,184,0.16); color: var(--tie); }
 
-    .kpi-row { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 8px; }
-    .kpi .num { font-size: 32px; font-weight: 700; line-height: 1.1; }
+    .kpi-row { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 8px; }
+    .kpi .num { font-size: 28px; font-weight: 700; line-height: 1.1; }
     .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
     h2 { font-size: 20px; margin: 38px 0 14px; letter-spacing: -0.01em; }
     .section-note { color: var(--muted); font-size: 13px; margin: -8px 0 16px; }
 
     /* Score bars */
-    .bar-list { display: flex; flex-direction: column; gap: 12px; }
+    .bar-list { display: flex; flex-direction: column; gap: 14px; }
     .bar-row {
-      display: grid; grid-template-columns: 56px minmax(160px, 240px) 1fr 110px;
+      display: grid; grid-template-columns: 52px minmax(160px, 230px) 1fr 145px;
       gap: 12px; align-items: center; font-size: 13px;
     }
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .bar-row { grid-template-columns: 44px 1fr; }
       .bar-row .bar-track, .bar-row .bar-meta { grid-column: 1 / -1; }
+      .bar-row .bar-meta { text-align: left; }
     }
     .tid-badge {
       font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -86,22 +110,25 @@
     .bar-track { display: flex; flex-direction: column; gap: 5px; }
     .track-line { display: flex; align-items: center; gap: 8px; }
     .track-bg {
-      flex: 1; height: 9px; background: var(--surface-2); border-radius: 999px; overflow: hidden;
+      flex: 1; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden;
     }
     .fill-high { height: 100%; background: var(--high); border-radius: 999px; }
+    .fill-astra { height: 100%; background: var(--astra); border-radius: 999px; }
     .fill-task { height: 100%; background: var(--task); border-radius: 999px; }
     .score-val { width: 34px; text-align: right; font-variant-numeric: tabular-nums; font-size: 12px; color: var(--muted); }
     .bar-meta { text-align: right; font-size: 12px; }
 
     /* Judge group table */
+    .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
     th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
     td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.row-muted { opacity: 0.48; }
 
     /* Visual showcases */
     .demo-box { display: flex; flex-direction: column; gap: 10px; }
-    .demo-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .demo-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .svg-frame {
       width: 100%; aspect-ratio: 8 / 5; background: #070a10;
       border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
@@ -109,11 +136,11 @@
     }
     .svg-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .sim-frame {
-      width: 100%; height: 480px; border: 1px solid var(--border); border-radius: 8px;
+      width: 100%; height: 460px; border: 1px solid var(--border); border-radius: 8px;
       background: #070a10;
     }
     .sim-placeholder {
-      width: 100%; height: 220px; border: 1px dashed var(--border); border-radius: 8px;
+      width: 100%; height: 200px; border: 1px dashed var(--border); border-radius: 8px;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
       background: rgba(255,255,255,0.015);
     }
@@ -140,14 +167,14 @@
       padding: 14px; font-size: 13px; color: var(--muted); white-space: pre-wrap;
       max-height: 240px; overflow-y: auto; margin-bottom: 16px;
     }
-    .judge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+    .judge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; }
     .judge-card {
       background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px;
       font-size: 12.5px;
     }
     .judge-card-head {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
-      font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      margin-bottom: 6px; font-weight: 600; flex-wrap: wrap;
     }
     .judge-reason { color: var(--muted); margin: 0; }
     .links-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; font-size: 13px; }
@@ -159,21 +186,24 @@
     .analysis-card p { margin: 0 0 10px; }
     .analysis-card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
     .analysis-card strong { color: var(--text); }
-    .role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; }
+    .role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin-top: 14px; }
     .role-box {
       background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 10px; padding: 14px 16px; font-size: 13.5px; color: var(--muted);
     }
     .role-box strong { color: var(--text); }
+    .legend-dot {
+      display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 4px; vertical-align: middle;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <div>
-        <h1>web端neon chat high/neon task测评</h1>
+        <h1>web端 neon chat high / neon task / Astra 6.2 ultra 测评</h1>
         <p class="subtitle">
-          10 道跨维度基准题（推理 / 数学 / 算法 / 安全审计 / 物理仿真 / 手写 SVG / 硬约束 / 数据分析 / 架构设计 / 专栏写作） · 逐题独立随机匿名 A/B · 10 位跨家族评委盲审投票
+          10 道跨维度基准题（推理 / 数学 / 算法 / 安全审计 / 物理仿真 / 手写 SVG / 硬约束 / 数据分析 / 架构设计 / 专栏写作） · 逐题独立随机匿名 A/B/C · 12 位跨家族评委盲审投票
         </p>
       </div>
       <a class="gh-btn" href="https://github.com/Leonhart999/neon-chat-task-eval" target="_blank" rel="noopener">
@@ -181,86 +211,98 @@
       </a>
     </header>
 
-    <section class="grid-2" id="hero-cards"></section>
+    <div class="mode-bar">
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-tab active" data-mode="3way-all">三方盲审 · 全部 12 评委</button>
+        <button class="mode-tab" data-mode="3way-orig10">三方盲审 · 去自偏置（原 10 评委）</button>
+        <button class="mode-tab" data-mode="2way">历史基线 · 二方盲审（10 评委）</button>
+      </div>
+      <div class="mode-hint" id="mode-hint"></div>
+    </div>
+
+    <section id="hero-cards"></section>
 
     <h2>十题均分与得票对比</h2>
-    <p class="section-note">蓝条为 neon high 均分，橙条为 neon-task 均分（满分 10 分）；右侧显示 10 位评委的票数分配。</p>
+    <p class="section-note" id="bars-note"></p>
     <div class="card">
       <div class="bar-list" id="score-bars"></div>
     </div>
 
-    <h2>评委分组交叉一致性</h2>
-    <p class="section-note">4 组共 10 位独立盲审评委（含跨家族 helium 与同家族 neon），检验是否存在自偏置。</p>
-    <div class="card">
-      <table>
-        <thead>
-          <tr>
-            <th>评委组</th>
-            <th class="num">总票数</th>
-            <th class="num">投给 neon high</th>
-            <th class="num">投给 neon-task</th>
-            <th class="num">平局</th>
-          </tr>
-        </thead>
+    <h2>评委分组交叉一致性与自偏置检验</h2>
+    <p class="section-note" id="groups-note"></p>
+    <div class="card table-wrap">
+      <table id="judge-table">
+        <thead id="judge-groups-head"></thead>
         <tbody id="judge-groups"></tbody>
       </table>
     </div>
 
-    <h2>深度分析：为什么 neon high 耗时更长，却在盲审中 91:6 胜出？</h2>
-    <p class="section-note">结合耗时分布、均分差距与 10 题评委评语，拆解票数悬殊背后的真实机制与日常分工建议。</p>
+    <h2>深度分析：三模型的能力分化与日常分工</h2>
+    <p class="section-note">结合三方 12 评委盲审、去自偏置原 10 评委对照与逐题评语，拆解 7 : 3 : 0 格局背后的真实机制。</p>
     <div class="analysis-grid">
       <div class="card analysis-card">
-        <h3>1. 均分只差 0.79，票数为何拉开到 91 : 6？</h3>
+        <h3>1. 7 : 3 : 0 背后的能力象限分化</h3>
         <ul>
-          <li><strong>成对盲审的放大效应</strong>：两组总均分是 9.33 vs. 8.54，<code>neon-task</code> 在 T1/T2/T7/T8 核心结论全对、底子很稳；但在二选一投票下，只要一方稳定高出 0.5–1.0 分，10 位评委就会高度一致地投票给更高分一方。</li>
-          <li><strong>单轮闭卷赛制利好慢思考</strong>：本轮均为 One-shot 闭卷交卷（无工具执行与报错迭代）。<code>neon-task</code> 强在配合工具快速闭环，只比单次交卷时，投入更多测试时计算的 <code>neon high</code> 天然占优。</li>
+          <li><strong><code>neon high</code> 统治强逻辑与精密生成（T1–T6、T8）</strong>：在空间物理陷阱、竞赛组合概率、无误差算法、高危异步代码审计、物理引擎、手写 SVG 几何分层和辛普森悖论数据诊断 7 题中全部夺冠（原 10 评委下 6 题 10/10 全票、T3 9/10）。</li>
+          <li><strong><code>Astra 6.2 ultra</code> 全票拿下硬约束、架构与写作（T7、T9、T10）</strong>：三题均以 <strong>12/12 全票</strong>（含全部 10 位非同源评委）胜出——T7 八重硬约束与 JSON 统计零失误，T9 10万 QPS 架构定量估算与隔离深度反超 <code>neon high</code>，T10 工程随笔文风显著拉开差距。</li>
+          <li><strong><code>neon-task</code> 在单轮闭卷下承压</strong>：本轮均为 One-shot 闭卷交卷，拿掉了工具测试反馈闭环；但其在 T1、T2、T6、T8 上均分仍小幅高于 <code>Astra 6.2 ultra</code>，基本盘依旧扎实。</li>
         </ul>
       </div>
       <div class="card analysis-card">
-        <h3>2. 多花的时间转化成了什么优势？</h3>
+        <h3>2. 自偏置检验：剔除同源评委后结论不变</h3>
         <ul>
-          <li><strong>输出前自我审计（T4 +1.75 / T9 +0.75）</strong>：<code>neon high</code> 相当于在交卷前先做了一轮对抗式 Code Review，提前抹平了 <code>neon-task</code> 偶发的次级缺陷（如 O(N) 拷贝、孤立代理字符异常、局部口径不一致）。</li>
-          <li><strong>从“可用”推到“最优”（T3/T5/T6）</strong>：T3 用 2<sup>1074</sup> 定点整数消掉 <code>Fraction</code> 的 <code>gcd</code> 开销；T6 按画家算法拆分前后层并精确闭合链条圆弧；T1/T2/T8 额外补齐多视角验算与深层拆解。</li>
-          <li><strong>长思考红利的边界（T10 逆转 6:4）</strong>：开放专栏写作中，<code>neon-task</code> 行文更松弛自然、工程细节更写实，跨家族 4 位 helium 评委全票投给它；深度推理红利集中在强逻辑、强约束、低容错任务。</li>
+          <li><strong>可量化的同源偏置</strong>：2 位 <code>astra-6.2</code> 评委将 17/20 首票投给自家模型（均分 9.72，比另两家高 1.17 分），存在明显风格自偏置。</li>
+          <li><strong>结论高度稳健</strong>：切换到顶部「去自偏置（原 10 评委）」视图后，<code>neon</code> ×3、<code>neon-task</code> ×3、<code>helium-high</code> ×2、<code>helium-task</code> ×2 四组高度一致，总榜顺序（<code>neon high</code> 9.10 &gt; <code>Astra 6.2 ultra</code> 8.64 &gt; <code>neon-task</code> 8.30）与十题胜负（7 : 3 : 0）完全不变。</li>
         </ul>
       </div>
     </div>
     <div class="role-grid">
       <div class="role-box" style="border-left: 3px solid var(--high);">
-        <span class="model-tag tag-high" style="margin-bottom:6px">neon high · 架构师 / 审稿人</span><br/>
-        适合复杂系统架构、高危代码审计、高难度算法与数学推导，以及需要一次性高完成度的精密生成任务。
+        <span class="model-tag tag-high" style="margin-bottom:6px">neon high · 算法 / 审计 / 精密生成</span><br/>
+        适合复杂推理与数学推导、高危代码安全审计与重构、高精度算法实现，以及需要一次成型的前端物理仿真与矢量插画生成。
+      </div>
+      <div class="role-box" style="border-left: 3px solid var(--astra);">
+        <span class="model-tag tag-astra" style="margin-bottom:6px">Astra 6.2 ultra · 架构 / 硬约束 / 写作</span><br/>
+        适合大型分布式系统架构评审、多维严苛格式与结构化约束输出，以及高质量技术专栏、长文与反模板化工程文档写作。
       </div>
       <div class="role-box" style="border-left: 3px solid var(--task);">
-        <span class="model-tag tag-task" style="margin-bottom:6px">neon-task · 主力执行工程师</span><br/>
-        并行跑完 10 题仅约 2–4 分钟，耗时低一个数量级；适合日常高频编码（配合单测/编译闭环）、多子代理并行批量任务，以及技术文章与文档写作。
+        <span class="model-tag tag-task" style="margin-bottom:6px">neon-task · 高频 Agent 执行工程师</span><br/>
+        并行耗时低一个数量级，适合日常高频编码（配合单测/编译闭环快速收敛细节）与多子代理并行批量任务。
       </div>
     </div>
 
-    <h2>T6 手写矢量插画 SVG 并排对比</h2>
+    <h2>T6 手写矢量插画 SVG 三方并排对比</h2>
     <p class="section-note">题目：黄昏时分，戴护目镜的发条机械猫头鹰信使骑复古自行车驶过海边悬崖红白灯塔（800×500 纯手写 SVG）。</p>
-    <div class="grid-2">
+    <div class="grid-3">
       <div class="card demo-box">
         <div class="demo-head">
-          <span class="model-tag tag-high" style="margin:0">neon high · 10 票 (均 9.25)</span>
+          <span class="model-tag tag-high" style="margin:0">neon high · 11 首票 (均 9.38)</span>
           <a href="demos/t6-neon-high.svg" target="_blank" rel="noopener">打开原图 ↗</a>
         </div>
         <div class="svg-frame"><img src="demos/t6-neon-high.svg" alt="neon high SVG output" /></div>
       </div>
       <div class="card demo-box">
         <div class="demo-head">
-          <span class="model-tag tag-task" style="margin:0">neon-task · 0 票 (均 8.10)</span>
+          <span class="model-tag tag-astra" style="margin:0">Astra 6.2 ultra · 0 首票 (均 8.12)</span>
+          <a href="demos/t6-astra-6.2-ultra.svg" target="_blank" rel="noopener">打开原图 ↗</a>
+        </div>
+        <div class="svg-frame"><img src="demos/t6-astra-6.2-ultra.svg" alt="Astra 6.2 ultra SVG output" /></div>
+      </div>
+      <div class="card demo-box">
+        <div class="demo-head">
+          <span class="model-tag tag-task" style="margin:0">neon-task · 1 首票 (均 8.33)</span>
           <a href="demos/t6-neon-task.svg" target="_blank" rel="noopener">打开原图 ↗</a>
         </div>
         <div class="svg-frame"><img src="demos/t6-neon-task.svg" alt="neon-task SVG output" /></div>
       </div>
     </div>
 
-    <h2>T5 单文件旋转六边形物理引擎实机对比</h2>
+    <h2>T5 单文件旋转六边形物理引擎三方实机对比</h2>
     <p class="section-note">点击下方按钮即可在当前页面内嵌加载并交互试玩，或新标签页全屏打开。</p>
-    <div class="grid-2">
+    <div class="grid-3">
       <div class="card demo-box">
         <div class="demo-head">
-          <span class="model-tag tag-high" style="margin:0">neon high · 10 票 (均 9.35)</span>
+          <span class="model-tag tag-high" style="margin:0">neon high · 10 首票 (均 9.33)</span>
           <a href="demos/t5-neon-high.html" target="_blank" rel="noopener">全屏试玩 ↗</a>
         </div>
         <div id="sim-high-slot" class="sim-placeholder">
@@ -270,7 +312,17 @@
       </div>
       <div class="card demo-box">
         <div class="demo-head">
-          <span class="model-tag tag-task" style="margin:0">neon-task · 0 票 (均 8.40)</span>
+          <span class="model-tag tag-astra" style="margin:0">Astra 6.2 ultra · 1 首票 (均 8.83)</span>
+          <a href="demos/t5-astra-6.2-ultra.html" target="_blank" rel="noopener">全屏试玩 ↗</a>
+        </div>
+        <div id="sim-astra-slot" class="sim-placeholder">
+          <span style="color:var(--muted);font-size:13px">零外部依赖单文件 HTML（17.8 KB）</span>
+          <button class="btn" onclick="loadSim('sim-astra-slot', 'demos/t5-astra-6.2-ultra.html')">加载交互仿真</button>
+        </div>
+      </div>
+      <div class="card demo-box">
+        <div class="demo-head">
+          <span class="model-tag tag-task" style="margin:0">neon-task · 1 首票 (均 8.38)</span>
           <a href="demos/t5-neon-task.html" target="_blank" rel="noopener">全屏试玩 ↗</a>
         </div>
         <div id="sim-task-slot" class="sim-placeholder">
@@ -280,12 +332,41 @@
       </div>
     </div>
 
-    <h2>逐题详情与 10 位评委盲审理由</h2>
-    <p class="section-note">点击任意题号展开题目原文、随机盲审 A/B 映射表以及全部 10 位评委的独立打分与评语。</p>
+    <h2 id="accordion-title">逐题详情与 12 位评委盲审理由</h2>
+    <p class="section-note" id="accordion-note"></p>
     <div id="task-accordion"></div>
   </div>
 
   <script>
+    const MODEL_META = {
+      'neon-high': {
+        label: 'neon high',
+        full: 'neon high (gemini-neon · high effort)',
+        cls: 'high',
+        tagCls: 'tag-high',
+        color: 'var(--high)',
+      },
+      'astra-6.2-ultra': {
+        label: 'Astra 6.2 ultra',
+        full: 'Astra 6.2 ultra (astra-6.2-ultra)',
+        cls: 'astra',
+        tagCls: 'tag-astra',
+        color: 'var(--astra)',
+      },
+      'neon-task': {
+        label: 'neon-task',
+        full: 'neon-task (gemini-neon-task)',
+        cls: 'task',
+        tagCls: 'tag-task',
+        color: 'var(--task)',
+      },
+    };
+
+    const MODELS_3WAY = ['neon-high', 'astra-6.2-ultra', 'neon-task'];
+    const GH_BASE = 'https://github.com/Leonhart999/neon-chat-task-eval/blob/main';
+
+    let STATE = { tasks: [], res3: null, res2: null, mode: '3way-all' };
+
     function loadSim(slotId, url) {
       const slot = document.getElementById(slotId);
       const iframe = document.createElement('iframe');
@@ -301,16 +382,248 @@
         .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    async function init() {
-      const [tasks, results] = await Promise.all([
-        fetch('tasks.json').then(r => r.json()),
-        fetch('data/final_results.json').then(r => r.json()),
-      ]);
+    function tagClsFor(model) {
+      return MODEL_META[model]?.tagCls || 'tag-tie';
+    }
 
+    function labelFor(model) {
+      return MODEL_META[model]?.label || model;
+    }
+
+    function aggregate3Way(res3, excludeAstra) {
+      const overall = {};
+      MODELS_3WAY.forEach(m => {
+        overall[m] = { first_votes: 0, borda: 0, score_sum: 0, score_n: 0, tasks_won: 0, avg_score: 0 };
+      });
+      const per_task = {};
+      Object.entries(res3.per_task).forEach(([tid, rec]) => {
+        const models = {};
+        MODELS_3WAY.forEach(m => {
+          models[m] = { first_votes: 0, borda: 0, scores: [], avg_score: 0 };
+        });
+        const judge_details = {};
+        Object.entries(rec.judge_details).forEach(([jid, jd]) => {
+          if (excludeAstra && jid.startsWith('astra')) return;
+          judge_details[jid] = jd;
+          MODELS_3WAY.forEach(m => {
+            const sc = Number(jd.scores[m]);
+            models[m].scores.push(sc);
+            overall[m].score_sum += sc;
+            overall[m].score_n += 1;
+          });
+          if (models[jd.winner_model]) {
+            models[jd.winner_model].first_votes += 1;
+            overall[jd.winner_model].first_votes += 1;
+          }
+          const rk = Array.isArray(jd.ranking_models) && jd.ranking_models.length === 3
+            ? jd.ranking_models
+            : [...MODELS_3WAY].sort((a, b) => jd.scores[b] - jd.scores[a]);
+          rk.forEach((m, idx) => {
+            const pts = 3 - idx;
+            models[m].borda += pts;
+            overall[m].borda += pts;
+          });
+        });
+        MODELS_3WAY.forEach(m => {
+          const arr = models[m].scores;
+          models[m].avg_score = arr.length ? Math.round((arr.reduce((a, b) => a + b, 0) / arr.length) * 100) / 100 : 0;
+        });
+        const ranked = [...MODELS_3WAY].sort((a, b) =>
+          (models[b].avg_score - models[a].avg_score) ||
+          (models[b].first_votes - models[a].first_votes) ||
+          (models[b].borda - models[a].borda)
+        );
+        const task_winner = ranked[0];
+        overall[task_winner].tasks_won += 1;
+        per_task[tid] = { mapping: rec.mapping, models, task_winner, judge_details };
+      });
+      MODELS_3WAY.forEach(m => {
+        overall[m].avg_score = overall[m].score_n
+          ? Math.round((overall[m].score_sum / overall[m].score_n) * 100) / 100
+          : 0;
+      });
+      return { overall, per_task, by_judge_group: res3.by_judge_group };
+    }
+
+    function render3Way(excludeAstra) {
+      const data = aggregate3Way(STATE.res3, excludeAstra);
+      const totalVotes = excludeAstra ? 100 : 120;
+      const judgeCount = excludeAstra ? 10 : 12;
+
+      document.getElementById('mode-hint').textContent = excludeAstra
+        ? '已剔除 2 位同源 astra-6.2 评委，仅统计原 10 位跨家族评委（共 100 票）'
+        : '包含全部 5 组共 12 位盲审评委（共 120 首票，Borda 满分 360）';
+
+      const hero = document.getElementById('hero-cards');
+      hero.className = 'grid-3';
+      hero.innerHTML = MODELS_3WAY.map(m => {
+        const meta = MODEL_META[m];
+        const o = data.overall[m];
+        return `
+          <div class="card hero-card ${meta.cls}">
+            <span class="model-tag ${meta.tagCls}">${esc(meta.full)}</span>
+            <div class="kpi-row">
+              <div class="kpi"><div class="num" style="color:${meta.color}">${o.tasks_won} / 10</div><div class="lbl">胜出任务</div></div>
+              <div class="kpi"><div class="num">${o.first_votes}</div><div class="lbl">首票 (共${totalVotes})</div></div>
+              <div class="kpi"><div class="num">${o.borda}</div><div class="lbl">Borda 积分</div></div>
+              <div class="kpi"><div class="num">${o.avg_score.toFixed(2)}</div><div class="lbl">10题均分</div></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('bars-note').innerHTML =
+        `<span class="legend-dot" style="background:var(--high)"></span>neon high · ` +
+        `<span class="legend-dot" style="background:var(--astra)"></span>Astra 6.2 ultra · ` +
+        `<span class="legend-dot" style="background:var(--task)"></span>neon-task（满分 10 分；右侧显示 ${judgeCount} 位评委首票分配）`;
+
+      const barList = document.getElementById('score-bars');
+      const accordion = document.getElementById('task-accordion');
+      barList.innerHTML = '';
+      accordion.innerHTML = '';
+
+      const judgeOrder = [
+        'neon-1', 'neon-2', 'neon-3',
+        'neon-task-1', 'neon-task-2', 'neon-task-3',
+        'helium-high-1', 'helium-high-2',
+        'helium-task-1', 'helium-task-2',
+        'astra-6.2-1', 'astra-6.2-2',
+      ];
+
+      STATE.tasks.forEach(t => {
+        const r = data.per_task[t.id];
+        const nh = r.models['neon-high'];
+        const as = r.models['astra-6.2-ultra'];
+        const nt = r.models['neon-task'];
+
+        barList.insertAdjacentHTML('beforeend', `
+          <div class="bar-row">
+            <div class="tid-badge">${esc(t.id)}</div>
+            <div>
+              <div style="font-weight:500">${esc(t.title)}</div>
+              <div style="font-size:11.5px;color:var(--muted)">${esc(t.category)}</div>
+            </div>
+            <div class="bar-track">
+              <div class="track-line">
+                <div class="track-bg"><div class="fill-high" style="width:${nh.avg_score * 10}%"></div></div>
+                <div class="score-val" style="color:var(--high)">${nh.avg_score.toFixed(2)}</div>
+              </div>
+              <div class="track-line">
+                <div class="track-bg"><div class="fill-astra" style="width:${as.avg_score * 10}%"></div></div>
+                <div class="score-val" style="color:var(--astra)">${as.avg_score.toFixed(2)}</div>
+              </div>
+              <div class="track-line">
+                <div class="track-bg"><div class="fill-task" style="width:${nt.avg_score * 10}%"></div></div>
+                <div class="score-val" style="color:var(--task)">${nt.avg_score.toFixed(2)}</div>
+              </div>
+            </div>
+            <div class="bar-meta">
+              <span class="model-tag ${tagClsFor(r.task_winner)}" style="margin:0 0 4px">${esc(labelFor(r.task_winner))}</span><br/>
+              <span style="color:var(--muted)">${nh.first_votes} : ${as.first_votes} : ${nt.first_votes}</span>
+            </div>
+          </div>
+        `);
+
+        const cardsHtml = judgeOrder
+          .filter(j => r.judge_details[j])
+          .map(j => {
+            const d = r.judge_details[j];
+            return `
+              <div class="judge-card">
+                <div class="judge-card-head">
+                  <span>${esc(j)}</span>
+                  <span>
+                    <span class="model-tag ${tagClsFor(d.winner_model)}" style="margin:0;padding:1px 7px;font-size:11px">${esc(labelFor(d.winner_model))}</span>
+                    <span style="color:var(--muted);font-weight:400;margin-left:6px">
+                      <span style="color:var(--high)">${d.scores['neon-high']}</span> /
+                      <span style="color:var(--astra)">${d.scores['astra-6.2-ultra']}</span> /
+                      <span style="color:var(--task)">${d.scores['neon-task']}</span>
+                    </span>
+                  </span>
+                </div>
+                <p class="judge-reason">${esc(d.reason)}</p>
+              </div>
+            `;
+          }).join('');
+
+        accordion.insertAdjacentHTML('beforeend', `
+          <details class="task-item">
+            <summary>
+              <div>
+                <span class="tid-badge" style="margin-right:8px">${esc(t.id)}</span>
+                <strong>${esc(t.title)}</strong>
+                <span style="color:var(--muted);font-size:13px;margin-left:8px">${esc(t.category)}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px;flex-wrap:wrap">
+                <span style="color:var(--high)">high ${nh.first_votes}票 (${nh.avg_score.toFixed(2)})</span>
+                <span style="color:var(--astra)">astra ${as.first_votes}票 (${as.avg_score.toFixed(2)})</span>
+                <span style="color:var(--task)">task ${nt.first_votes}票 (${nt.avg_score.toFixed(2)})</span>
+              </div>
+            </summary>
+            <div class="task-body">
+              <div class="links-row">
+                <span>三方盲审映射：<strong>A = ${esc(labelFor(r.mapping.A))}</strong>，<strong>B = ${esc(labelFor(r.mapping.B))}</strong>，<strong>C = ${esc(labelFor(r.mapping.C))}</strong></span>
+                <a href="${GH_BASE}/outputs/neon-high/${t.id}.md" target="_blank" rel="noopener">neon high 原文 ↗</a>
+                <a href="${GH_BASE}/outputs/astra-6.2-ultra/${t.id}.md" target="_blank" rel="noopener">Astra 6.2 ultra 原文 ↗</a>
+                <a href="${GH_BASE}/outputs/neon-task/${t.id}.md" target="_blank" rel="noopener">neon-task 原文 ↗</a>
+              </div>
+              <div class="prompt-box">${esc(t.prompt)}</div>
+              <div class="judge-grid">${cardsHtml}</div>
+            </div>
+          </details>
+        `);
+      });
+
+      document.getElementById('groups-note').textContent = excludeAstra
+        ? '下表保留全部 5 组以便对比；当前视图已将 astra-6.2 ×2 组置灰剔除。'
+        : '5 组共 12 位独立盲审评委（格式为：首票数 / 均分），可直观对比跨家族一致性与同源偏置。';
+
+      document.getElementById('judge-groups-head').innerHTML = `
+        <tr>
+          <th>评委组</th>
+          <th class="num">总票数</th>
+          <th class="num">neon high</th>
+          <th class="num">Astra 6.2 ultra</th>
+          <th class="num">neon-task</th>
+        </tr>
+      `;
+      const groupOrder = [
+        ['neon', 'neon ×3', 30],
+        ['neon-task', 'neon-task ×3', 30],
+        ['helium-high', 'helium-high ×2', 20],
+        ['helium-task', 'helium-task ×2', 20],
+        ['astra-6.2', 'astra-6.2 ×2（同源对照）', 20],
+      ];
+      document.getElementById('judge-groups').innerHTML = groupOrder.map(([k, label, total]) => {
+        const g = data.by_judge_group[k];
+        const muted = excludeAstra && k === 'astra-6.2' ? ' class="row-muted"' : '';
+        return `
+          <tr${muted}>
+            <td><strong>${esc(label)}</strong></td>
+            <td class="num">${total}</td>
+            <td class="num" style="color:var(--high);font-weight:600">${g['neon-high'].first_votes} (${g['neon-high'].avg_score.toFixed(2)})</td>
+            <td class="num" style="color:var(--astra);font-weight:600">${g['astra-6.2-ultra'].first_votes} (${g['astra-6.2-ultra'].avg_score.toFixed(2)})</td>
+            <td class="num" style="color:var(--task);font-weight:600">${g['neon-task'].first_votes} (${g['neon-task'].avg_score.toFixed(2)})</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('accordion-title').textContent = `逐题详情与 ${judgeCount} 位评委盲审理由`;
+      document.getElementById('accordion-note').textContent =
+        `点击任意题号展开题目原文、随机盲审 A/B/C 映射表以及 ${judgeCount} 位评委的独立打分（高/Astra/task）与评语。`;
+    }
+
+    function render2Way() {
+      const results = STATE.res2;
       const nh = results.overall['neon-high'];
       const nt = results.overall['neon-task'];
 
-      document.getElementById('hero-cards').innerHTML = `
+      document.getElementById('mode-hint').textContent =
+        '首轮二方成对盲审历史基线（neon high vs. neon-task，10 位评委，共 100 票）';
+
+      const hero = document.getElementById('hero-cards');
+      hero.className = 'grid-2';
+      hero.innerHTML = `
         <div class="card hero-card high">
           <span class="model-tag tag-high">neon high (gemini-neon · high effort)</span>
           <div class="kpi-row">
@@ -331,17 +644,29 @@
         </div>
       `;
 
+      document.getElementById('bars-note').innerHTML =
+        `<span class="legend-dot" style="background:var(--high)"></span>neon high · ` +
+        `<span class="legend-dot" style="background:var(--task)"></span>neon-task（满分 10 分；右侧显示 10 位评委成对票数分配）`;
+
       const barList = document.getElementById('score-bars');
       const accordion = document.getElementById('task-accordion');
+      barList.innerHTML = '';
+      accordion.innerHTML = '';
 
-      tasks.forEach(t => {
+      const judgeOrder = [
+        'neon-1', 'neon-2', 'neon-3',
+        'neon-task-1', 'neon-task-2', 'neon-task-3',
+        'helium-high-1', 'helium-high-2',
+        'helium-task-1', 'helium-task-2',
+      ];
+
+      STATE.tasks.forEach(t => {
         const r = results.per_task[t.id];
         const nhAvg = r['neon-high'].avg_score;
         const ntAvg = r['neon-task'].avg_score;
         const nhV = r['neon-high'].votes;
         const ntV = r['neon-task'].votes;
         const ties = r.ties;
-        const winCls = r.task_winner === 'neon-high' ? 'tag-high' : (r.task_winner === 'neon-task' ? 'tag-task' : 'tag-tie');
 
         barList.insertAdjacentHTML('beforeend', `
           <div class="bar-row">
@@ -361,29 +686,22 @@
               </div>
             </div>
             <div class="bar-meta">
-              <span class="model-tag ${winCls}" style="margin:0 0 4px">${esc(r.task_winner)}</span><br/>
+              <span class="model-tag ${tagClsFor(r.task_winner)}" style="margin:0 0 4px">${esc(labelFor(r.task_winner))}</span><br/>
               <span style="color:var(--muted)">${nhV} : ${ntV}${ties ? ` (平${ties})` : ''}</span>
             </div>
           </div>
         `);
 
-        const judgeOrder = [
-          'neon-1', 'neon-2', 'neon-3',
-          'neon-task-1', 'neon-task-2', 'neon-task-3',
-          'helium-high-1', 'helium-high-2',
-          'helium-task-1', 'helium-task-2'
-        ];
         const cardsHtml = judgeOrder
           .filter(j => r.judge_details[j])
           .map(j => {
             const d = r.judge_details[j];
-            const wc = d.winner_model === 'neon-high' ? 'tag-high' : (d.winner_model === 'neon-task' ? 'tag-task' : 'tag-tie');
             return `
               <div class="judge-card">
                 <div class="judge-card-head">
                   <span>${esc(j)}</span>
                   <span>
-                    <span class="model-tag ${wc}" style="margin:0;padding:1px 7px;font-size:11px">${esc(d.winner_model)}</span>
+                    <span class="model-tag ${tagClsFor(d.winner_model)}" style="margin:0;padding:1px 7px;font-size:11px">${esc(labelFor(d.winner_model))}</span>
                     <span style="color:var(--muted);font-weight:400;margin-left:6px">${d['neon-high_score']} / ${d['neon-task_score']}</span>
                   </span>
                 </div>
@@ -392,7 +710,6 @@
             `;
           }).join('');
 
-        const ghBase = 'https://github.com/Leonhart999/neon-chat-task-eval/blob/main';
         accordion.insertAdjacentHTML('beforeend', `
           <details class="task-item">
             <summary>
@@ -410,9 +727,9 @@
             </summary>
             <div class="task-body">
               <div class="links-row">
-                <span>本轮盲审映射：<strong>A = ${esc(r.mapping.A)}</strong>，<strong>B = ${esc(r.mapping.B)}</strong></span>
-                <a href="${ghBase}/outputs/neon-high/${t.id}.md" target="_blank" rel="noopener">查看 neon high 原始作答 ↗</a>
-                <a href="${ghBase}/outputs/neon-task/${t.id}.md" target="_blank" rel="noopener">查看 neon-task 原始作答 ↗</a>
+                <span>二方盲审映射：<strong>A = ${esc(r.mapping.A)}</strong>，<strong>B = ${esc(r.mapping.B)}</strong></span>
+                <a href="${GH_BASE}/outputs/neon-high/${t.id}.md" target="_blank" rel="noopener">neon high 原文 ↗</a>
+                <a href="${GH_BASE}/outputs/neon-task/${t.id}.md" target="_blank" rel="noopener">neon-task 原文 ↗</a>
               </div>
               <div class="prompt-box">${esc(t.prompt)}</div>
               <div class="judge-grid">${cardsHtml}</div>
@@ -421,6 +738,17 @@
         `);
       });
 
+      document.getElementById('groups-note').textContent =
+        '首轮二方盲审 4 组共 10 位独立评委（含跨家族 helium 与同家族 neon）。';
+      document.getElementById('judge-groups-head').innerHTML = `
+        <tr>
+          <th>评委组</th>
+          <th class="num">总票数</th>
+          <th class="num">投给 neon high</th>
+          <th class="num">投给 neon-task</th>
+          <th class="num">平局</th>
+        </tr>
+      `;
       const groupOrder = [
         ['neon-task', 'neon-task ×3'],
         ['neon', 'neon ×3'],
@@ -440,6 +768,39 @@
           </tr>
         `;
       }).join('');
+
+      document.getElementById('accordion-title').textContent = '逐题详情与 10 位评委盲审理由（二方基线）';
+      document.getElementById('accordion-note').textContent =
+        '点击任意题号展开题目原文、随机盲审 A/B 映射表以及全部 10 位评委的独立打分与评语。';
+    }
+
+    function render() {
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === STATE.mode);
+      });
+      if (STATE.mode === '3way-all') render3Way(false);
+      else if (STATE.mode === '3way-orig10') render3Way(true);
+      else render2Way();
+    }
+
+    async function init() {
+      const [tasks, res3, res2] = await Promise.all([
+        fetch('tasks.json').then(r => r.json()),
+        fetch('data/final_results_3way.json').then(r => r.json()),
+        fetch('data/final_results.json').then(r => r.json()),
+      ]);
+      STATE.tasks = tasks;
+      STATE.res3 = res3;
+      STATE.res2 = res2;
+
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          STATE.mode = btn.dataset.mode;
+          render();
+        });
+      });
+
+      render();
     }
 
     init().catch(err => {
