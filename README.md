@@ -43,7 +43,7 @@
 
 | `neon high`（11 首票 · 均分 9.38） | `Astra 6.2 ultra`（0 首票 · 均分 8.12） | `neon-task`（1 首票 · 均分 8.33） |
 |---|---|---|
-| [demos/t6-neon-high.svg] | [demos/t6-astra-6.2-ultra.svg] | [demos/t6-neon-task.svg] |
+| ![neon high T6 SVG](demos/t6-neon-high.svg) | ![Astra 6.2 ultra T6 SVG](demos/t6-astra-6.2-ultra.svg) | ![neon-task T6 SVG](demos/t6-neon-task.svg) |
 
 - `neon high` 按画家算法将远侧肢体置于车架后方，链条采用外公切圆弧精确闭合，灯塔、机械齿轮与人物比例整体最协调。
 - `Astra 6.2 ultra` 画面元素齐全、光影氛围完整，但在细节几何精度与前后层遮挡处理上略逊于 `neon high`。
